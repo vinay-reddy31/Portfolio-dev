@@ -1,115 +1,194 @@
-import Spline from "@splinetool/react-spline";
-import React, { useState } from "react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiSend,
+  FiTwitter,
+  FiCheck,
+} from "react-icons/fi";
 import "./index.css";
 
+const socials = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/vinay-arukala/",
+    icon: <FiLinkedin />,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/vinay-reddy31",
+    icon: <FiGithub />,
+  },
+  {
+    label: "Twitter",
+    href: "https://twitter.com/",
+    icon: <FiTwitter />,
+  },
+  {
+    label: "Email",
+    href: "mailto:indian.devopsguru@gmail.com",
+    icon: <FiMail />,
+  },
+];
+
 const Footer = () => {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const handleChange = (e) => {
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!consent) {
-      setError("⚠️ Please check the box to proceed.");
-      return;
-    }
-
+    if (!consent) return setError("Please confirm I can email you back.");
+    if (!form.email || !form.message) return setError("Email and message are required.");
     setError("");
-    // proceed with sending form
-    alert("Form submitted!");
+
+    const mailto = `mailto:indian.devopsguru@gmail.com?subject=${encodeURIComponent(
+      form.subject || `Hello from ${form.name || "your portfolio"}`
+    )}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name}`)}`;
+    window.location.href = mailto;
+    setSent(true);
   };
+
   return (
-    <div className="contact-container bg-gray-900 text-white py-12 px-6">
-      <h2 className="text-3xl font-bold text-center mb-4">Contact</h2>
-      <p className="text-center text-gray-300 mb-8">
-        Feel free to reach out to me for any queries or opportunities.
-      </p>
+    <section id="contact" className="contact-section section">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6 }}
+        className="contact-head"
+      >
+        <span className="eyebrow">Get in touch</span>
+        <h2 className="section-title">
+          Let's build <span className="gradient-text shimmer">something</span>
+        </h2>
+        <p className="section-sub">
+          Have a project, an internship, or just want to say hi? Drop a note —
+          I usually reply within a day.
+        </p>
+      </motion.div>
 
-      <div className="flex flex-col md:flex-row items-center justify-center gap-10">
-        <div className="hidden md:block w-99 h-99 rounded-full shadow-lg overflow-hidden">
-          <div className="w-100 h-100">
-            <Spline scene="https://prod.spline.design/47HLfFiA6547mDu9/scene.splinecode" />
-          </div>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          className="w-full max-w-md bg-gray-800 p-6 rounded-lg shadow-lg"
+      <div className="contact-grid">
+        <motion.div
+          className="glass contact-info"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
         >
-          <h3 className="text-xl font-semibold mb-4">Email Me</h3>
-          <input
-            type="email"
-            placeholder="Your Email"
-            className="w-full p-3 mb-3 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            type="text"
-            placeholder="Your Name"
-            className="w-full p-3 mb-3 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            type="text"
-            placeholder="Subject"
-            className="w-full p-3 mb-3 bg-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          <textarea
-            placeholder="Message"
-            className="w-full p-3 mb-3 bg-gray-700 rounded h-28 focus:outline-none focus:ring-2 focus:ring-blue-400"
-          ></textarea>
+          <h3>Reach me</h3>
+          <p>
+            I'm open to internship roles, freelance work, and collaboration on
+            interesting open-source projects.
+          </p>
 
-          <div className="flex items-center mb-4">
-            <input
-              type="checkbox"
-              id="consent"
-              className="mr-2"
-              onChange={(e) => setConsent(e.target.checked)}
-            />
-            <label htmlFor="consent" className="text-sm text-gray-300">
-              I agree to be contacted via email
+          <div className="contact-socials">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social"
+                aria-label={s.label}
+              >
+                {s.icon}
+                <span>{s.label}</span>
+              </a>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.form
+          onSubmit={handleSubmit}
+          className="glass contact-form"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+        >
+          <div className="form-row">
+            <label>
+              <span>Your name</span>
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Jane Doe"
+              />
+            </label>
+            <label>
+              <span>Email</span>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="jane@company.com"
+                required
+              />
             </label>
           </div>
+          <label>
+            <span>Subject</span>
+            <input
+              type="text"
+              name="subject"
+              value={form.subject}
+              onChange={handleChange}
+              placeholder="Project inquiry"
+            />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              placeholder="Tell me a bit about what you'd like to build…"
+              rows={5}
+              required
+            />
+          </label>
 
-          {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
+          <label className="consent">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />
+            <span>You can reach me at the email I provided above.</span>
+          </label>
 
-          <button
-            type="submit"
-            className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-md font-semibold transition"
-          >
-            Send
+          {error && <p className="form-error">{error}</p>}
+
+          <button type="submit" className="btn-primary form-submit">
+            {sent ? (
+              <>
+                <FiCheck /> Opening mail client…
+              </>
+            ) : (
+              <>
+                <FiSend /> Send message
+              </>
+            )}
           </button>
-        </form>
+        </motion.form>
       </div>
 
-      {/* Social Links */}
-      <div className="flex justify-center gap-4 mt-8">
-        {[
-          {
-            name: "LinkedIn",
-            img: "https://img.icons8.com/?size=100&id=13930&format=png",
-          },
-          {
-            name: "Facebook",
-            img: "https://1.bp.blogspot.com/-S8HTBQqmfcs/XN0ACIRD9PI/AAAAAAAAAlo/FLhccuLdMfIFLhocRjWqsr9cVGdTN_8sgCPcBGAYYCw/s1600/f_logo_RGB-Blue_1024.png",
-          },
-          {
-            name: "Twitter",
-            img: "https://i.pinimg.com/originals/ed/54/51/ed5451961869a97b434b185f2fe064cc.webp",
-          },
-          {
-            name: "Instagram",
-            img: "https://th.bing.com/th/id/OIP.ZPLHcofWB-w5X6z8GZ3IngHaHa?rs=1&pid=ImgDetMain",
-          },
-        ].map((social, index) => (
-          <button
-            key={index}
-            className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg shadow-md transition"
-          >
-            <img src={social.img} alt={social.name} className="w-6 h-6" />
-            <span className="hidden md:block">{social.name}</span>
-          </button>
-        ))}
+      <div className="site-footer">
+        <span>© {new Date().getFullYear()} Vinay Teja Arukala</span>
+        <span>Designed & built with React + Framer Motion</span>
       </div>
-    </div>
+    </section>
   );
 };
 

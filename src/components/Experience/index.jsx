@@ -1,86 +1,126 @@
-import React from "react";
 import { motion } from "framer-motion";
+import { FiBriefcase } from "react-icons/fi";
+import "./index.css";
 
 const experiences = [
   {
     id: 1,
-    role: "SDE Intern",
-    company: "Ruthi",
-    duration: "Sep 2024 - Jan 2025",
-    description:
-      "Designed and developed an entire Recruiter dashboard to efficiently fetch and display all job-applied candidates, optimizing the end-to-end recruitment process through a responsive and user-friendly UI with mobile-first design principles.",
-    image:
-      "https://ruthiassets.blob.core.windows.net/static-assets/Ruthi_full_Logo.png",
+    role: "Software Engineer Intern",
+    company: "PascalCase",
+    duration: "Aug 2025 — May 2026",
+    location: "Remote",
+    image: "/pascalcase_logo.png",
+    bullets: [
+      "Refactored the global Notification System across the platform to unify real-time events from VMs, Buckets, and Static Web Apps using a centralized provider over WebSockets — improved alert accuracy by 98% with non-persistence.",
+      "Designed and developed an Audit Logging system across VMs and containers and led full-stack enhancements in Static Web Apps with dynamic validation, pagination, and live progress tracking — reduced task latency by 80% across the cloud.",
+      "Engineered the full Virtual Machines (VM) Management UI & API layer, enabling seamless creation and configuration of 100+ VMs at 95% reliability via advanced validation and error handling.",
+      "Designed and implemented a Wallet Notification Job across Prefect, RabbitMQ, and Azure Communication Services for billing alerts — scalable mail dispatching with reliable idempotent delivery across high-volume wallet operations.",
+    ],
+    stack: ["React", "Node.js", "WebSockets", "Azure", "Prefect", "RabbitMQ"],
   },
   {
     id: 2,
-    role: "Summer Intern",
-    company: "NITW",
-    duration: "Jun 2024 - July 2024",
-    description:
-      "Developed a Content-Based Image Retrieval (CBIR) system, achieving 85% retrieval accuracy on a dataset of 1,000 images.",
+    role: "AI Backend Intern",
+    company: "Turtil",
+    duration: "May 2025 — Jun 2025",
+    location: "Remote",
+    image: "/turtil_logo.jpeg",
+    bullets: [
+      "Designed and deployed a production-grade ID Card Content Extraction microservice using FastAPI, spaCy NER, OCR, and Docker — generates offline structured JSON from image inputs in under 1 second.",
+      "Boosted field-level extraction accuracy to 91% by training a custom NER model on 100+ annotated OCR samples with field variants, regex patterns, and confidence-based fallback strategies.",
+      "Built a modern, responsive web interface with TailwindCSS and JavaScript for real-time uploads and JSON display, containerized and deployed seamlessly on Render's free-tier cloud.",
+    ],
+    stack: ["FastAPI", "spaCy", "OCR", "Docker", "TailwindCSS", "Render"],
+  },
+  {
+    id: 3,
+    role: "SDE Intern",
+    company: "Ruthi",
+    duration: "Sep 2024 — Jan 2025",
+    location: "Remote",
+    image:
+      "https://storage.googleapis.com/ruthiassets/static-assets/Ruthi_full_Logo.png",
+    bullets: [
+      "Designed and shipped a full recruiter dashboard that surfaces every job-applied candidate, streamlining the end-to-end hiring flow with a mobile-first, accessible UI.",
+    ],
+    stack: ["React", "Tailwind", "REST APIs", "Responsive UI"],
+  },
+  {
+    id: 4,
+    role: "Summer Research Intern",
+    company: "NIT Warangal",
+    duration: "Jun 2024 — Jul 2024",
+    location: "Warangal, IN",
     image: "https://www.nitw.ac.in/images/logo-170x172.png",
+    logoBg: "dark",
+    bullets: [
+      "Built a Content-Based Image Retrieval (CBIR) system reaching 85% retrieval accuracy on a 1,000-image benchmark using feature extraction + similarity scoring.",
+    ],
+    stack: ["Python", "OpenCV", "Feature Engineering", "ML"],
   },
 ];
 
 const Experience = () => {
   return (
-    <section id="experience" className="experience-section px-4 md:px-6 py-12">
-      <motion.h2
-        className="text-2xl md:text-3xl font-bold text-center mb-8"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+    <section id="experience" className="section">
+      <motion.div
+        className="exp-head"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
       >
-        Experience
-      </motion.h2>
+        <span className="eyebrow">
+          <FiBriefcase /> Experience
+        </span>
+        <h2 className="section-title">
+          Where I've <span className="gradient-text shimmer">shipped</span>
+        </h2>
+        <p className="section-sub">
+          A focused track record of internships where I owned features and
+          shipped them into production.
+        </p>
+      </motion.div>
 
-      <div className="max-w-4xl mx-auto relative">
-        {/* Timeline Line */}
-        <div className="absolute left-1/2 transform -translate-x-1 bg-gray-300 w-[2px] h-full hidden md:block"></div>
-
-        {/* Timeline Items */}
-        <div className="space-y-12 relative">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.id}
-              className={`relative flex flex-col md:flex-row items-center ${
-                index % 2 === 0 ? "md:flex-row-reverse" : "md:flex-row"
+      <div className="timeline">
+        <div className="timeline-rail" aria-hidden />
+        {experiences.map((exp) => (
+          <div key={exp.id} className="timeline-item">
+            <div
+              className={`timeline-node ${
+                exp.logoBg === "dark" ? "timeline-node--dark" : "timeline-node--white"
               }`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              viewport={{ amount: 0.2 }}
             >
-              {/* Connector Dot */}
-              <div className="w-16 h-16 md:w-20 md:h-20 bg-blue-500 rounded-full flex items-center justify-center absolute md:left-1/2 transform md:-translate-x-1/2 shadow-lg border-4 border-white">
-                <img
-                  src={exp.image}
-                  alt="Company Logo"
-                  className="w-12 h-12 md:w-14 md:h-14 object-contain rounded-full"
-                />
+              <img src={exp.image} alt={`${exp.company} logo`} loading="lazy" />
+            </div>
+            <article className="glass glass-hover timeline-card">
+              <div className="timeline-meta">
+                <span className="timeline-company">{exp.company}</span>
+                <span className="timeline-dot">•</span>
+                <span className="timeline-location">{exp.location}</span>
               </div>
+              <h3 className="timeline-role">{exp.role}</h3>
+              <span className="timeline-duration">{exp.duration}</span>
 
-              {/* Experience Card */}
-              <div
-                className={`w-full md:w-1/2 p-4 md:p-6 border border-gray-300 rounded-lg shadow-md bg-white mt-10 md:mt-0 ${
-                  index % 2 === 0 ? "md:ml-6" : "md:mr-6"
-                }`}
-              >
-                <h3 className="text-lg md:text-xl font-semibold text-black">
-                  {exp.company}
-                </h3>
-                <p className="text-gray-800 font-medium">
-                  {exp.role} |{" "}
-                  <span className="text-gray-600">{exp.duration}</span>
-                </p>
-                <p className="text-gray-700 mt-2 text-sm md:text-base">
-                  {exp.description}
-                </p>
+              <ul className="timeline-bullets">
+                {exp.bullets.map((b, bi) => (
+                  <li key={bi}>
+                    <span className="bullet-dot" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="timeline-stack">
+                {exp.stack.map((s) => (
+                  <span key={s} className="chip">
+                    {s}
+                  </span>
+                ))}
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </article>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,137 +1,181 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiGithub, FiExternalLink, FiStar } from "react-icons/fi";
+import "./index.css";
 
 const projects = [
   {
     id: 1,
-    title: "Portfolio Website",
-    description: "Created an Interactive Portfolio",
+    title: "Interactive Portfolio",
+    description:
+      "This site — a single-page portfolio built with React, Tailwind v4, and Framer Motion. Glass UI, smooth scroll, polished interactions.",
     category: "Web",
-    github: "#",
+    featured: true,
+    github: "https://github.com/vinay-reddy31/portfolio",
     live: "#",
     image:
-      "https://i2.wp.com/fribly.com/wp-content/uploads/2019/03/Free-Personal-Portfolio-Template.png?fit=1516%2C1516&ssl=1",
+      "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1200&q=70",
+    stack: ["React", "Tailwind", "Framer Motion"],
   },
   {
     id: 2,
-    title: "E-Commerce App",
+    title: "E-Commerce Platform",
     description:
-      "An Ecommerce Web Application enables the user to browse through the products and add them to the cart.",
+      "A storefront where users browse a product catalogue, manage carts, and check out — built with a clean component-based architecture.",
     category: "Web",
     github: "#",
     live: "#",
     image:
-      "https://th.bing.com/th/id/OIP.zJ56fxZnSrg7Tc_oL6MTOQHaE7?rs=1&pid=ImgDetMain",
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=70",
+    stack: ["React", "Node.js", "MongoDB"],
   },
   {
     id: 3,
-    title: "Ecom-Tracker",
+    title: "Ecom Price Tracker",
     description:
-      "An Ecom tracker Application enables the user to track the products and get notified when the price drops.",
+      "Tracks listed prices across e-commerce sites and notifies users the moment a watched product drops to a target price.",
     category: "Finance",
     github: "#",
     live: "#",
     image:
-      "https://th.bing.com/th/id/OIP.NTYOIFTVbAuBCIt7BsXaDQHaD3?rs=1&pid=ImgDetMain",
+      "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=70",
+    stack: ["Node.js", "Cheerio", "Nodemailer"],
   },
   {
     id: 4,
     title: "Task Manager",
     description:
-      "A Todos Web Application enables the user to add, delete and mark the todos as completed.",
+      "A focused to-do app for capturing, organising, and completing daily tasks with a fast keyboard-first interface.",
     category: "Web",
     github: "#",
     live: "#",
     image:
-      "https://th.bing.com/th/id/OIP.VO_Jm-fX2jD11f_qDvOB4QHaFT?rs=1&pid=ImgDetMain",
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=70",
+    stack: ["React", "LocalStorage"],
   },
   {
     id: 5,
-    title: "Book Recommendation System",
+    title: "Book Recommender",
     description:
-      "Developed a Book recommendation System where user get Top % Recommendations based on the book chosen",
-    category: "AIML",
+      "Recommends top books based on a chosen title using collaborative filtering on a real-world rating dataset.",
+    category: "AI/ML",
     github: "#",
     live: "#",
     image:
-      "https://th.bing.com/th/id/OIP.EnOy3-5IcV9Zi9yJRYdATgAAAA?rs=1&pid=ImgDetMain",
+      "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=1200&q=70",
+    stack: ["Python", "Pandas", "Scikit-learn"],
+  },
+  {
+    id: 6,
+    title: "Chronic Disease Predictor",
+    description:
+      "ML-driven web tool predicting risk for chronic conditions from patient inputs — built end-to-end from model to UI.",
+    category: "AI/ML",
+    github: "#",
+    live: "#",
+    image:
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=70",
+    stack: ["Python", "Flask", "Scikit-learn"],
   },
 ];
 
-const categories = ["All", "Web", "Finance", "AIML"];
+const categories = ["All", "Web", "AI/ML", "Finance"];
 
-export default function ProjectsSection() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const filteredProjects =
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+const Projects = () => {
+  const [filter, setFilter] = useState("All");
+  const filtered =
+    filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <div className="p-10 bg-gray-900 text-white">
-      <h2 className="text-3xl font-bold text-center mb-6">Projects</h2>
+    <section id="projects" className="section">
       <motion.div
-        key={selectedCategory}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        viewport={{ amount: 0.2 }}
-        className="flex justify-center space-x-2 mb-6"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className="projects-head"
       >
-        {categories.map((category) => (
-          <button
-            key={category}
-            onClick={() => setSelectedCategory(category)}
-            className={`px-4 py-2 rounded-lg transition-all ${
-              selectedCategory === category
-                ? "bg-blue-500"
-                : "bg-gray-700 hover:bg-gray-600"
-            }`}
-          >
-            {category}
-          </button>
-        ))}
+        <span className="eyebrow">Selected Work</span>
+        <h2 className="section-title">
+          Projects I'm <span className="gradient-text shimmer">proud of</span>
+        </h2>
+        <p className="section-sub">
+          A mix of product, infra, and ML work. Filter by what you're curious about.
+        </p>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        {filteredProjects.map((project) => (
-          <motion.div
-            key={project.id}
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.3 }}
-            className="relative bg-gray-800 p-4 rounded-xl shadow-lg"
+      <div className="filter-bar">
+        {categories.map((c) => (
+          <button
+            key={c}
+            onClick={() => setFilter(c)}
+            className={`filter-pill ${filter === c ? "is-active" : ""}`}
           >
-            <img
-              src={project.image}
-              alt={project.title}
-              className="rounded-lg h-50 w-160"
-            />
-            <h3 className="text-xl font-semibold mt-4">{project.title}</h3>
-            <p className="text-xl mt-4">{project.description}</p>
-            <div className="flex justify-between mt-3">
-              <a
-                href={project.github}
-                className="text-blue-400 hover:text-blue-300"
-              >
-                <FaGithub size={24} />
-              </a>
-              <a
-                href={project.live}
-                className="text-green-400 hover:text-green-300"
-              >
-                <FaExternalLinkAlt size={24} />
-              </a>
-            </div>
-          </motion.div>
+            {c}
+          </button>
         ))}
-      </motion.div>
-    </div>
+      </div>
+
+      <div className="projects-grid">
+        <AnimatePresence mode="popLayout">
+          {filtered.map((p) => (
+            <motion.article
+              key={p.id}
+              layout
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="project-card glass glass-hover"
+            >
+              <div className="project-media">
+                <img src={p.image} alt={p.title} loading="lazy" />
+                {p.featured && (
+                  <span className="project-badge">
+                    <FiStar /> Featured
+                  </span>
+                )}
+              </div>
+              <div className="project-body">
+                <div className="project-row">
+                  <h3>{p.title}</h3>
+                  <span className="project-cat">{p.category}</span>
+                </div>
+                <p>{p.description}</p>
+                <div className="project-stack">
+                  {p.stack.map((s) => (
+                    <span key={s} className="chip">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+                <div className="project-links">
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                    aria-label={`${p.title} GitHub repository`}
+                  >
+                    <FiGithub /> Code
+                  </a>
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link project-link--primary"
+                    aria-label={`${p.title} live demo`}
+                  >
+                    <FiExternalLink /> Live
+                  </a>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </AnimatePresence>
+      </div>
+    </section>
   );
-}
+};
+
+export default Projects;

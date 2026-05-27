@@ -1,132 +1,189 @@
-import React from "react";
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { BsFillPatchCheckFill } from "react-icons/bs";
-import "./index.css"; // Import the CSS file
-import Carousel from "../demo";
-
-// const Button = ({ children, onClick }) => {
-//   return (
-//     <button className="custom-button" onClick={onClick}>
-//       {children}
-//     </button>
-//   );
-// };
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiAward, FiArrowUpRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import "./index.css";
 
 const accomplishments = [
   {
     id: 1,
     image: "/btl.png",
-    title: "Hackathon Winner 🏆",
+    tag: "Hackathon — 1st Place",
+    title: "Bharat Tech League 2024 Winner",
     description:
-      "Won the Bharth Tech League Hackathon 2024 featuring Creating innovative solutions with Artificial Intellingence in the space of Agriculture",
+      "Built an AI-powered solution for agriculture and won the Bharat Tech League hackathon for innovative use of applied AI.",
   },
   {
     id: 2,
     image: "/aws.png",
+    tag: "AWS — Hackathon",
     title: "Amazon PartyRock Generative AI Hackathon",
     description:
-      "Rewarded with $250 AWS Credits for Eligible Project and Oustanding Blogpost",
+      "Awarded $250 in AWS credits for an eligible project and a featured technical blog post.",
   },
   {
     id: 3,
     image: "/gssoc.png",
-    title: "GSSOC Open Source Contributer 2024",
+    tag: "Open Source",
+    title: "GSSoC '24 Contributor",
     description:
-      "Successfully contributed to opensource projects with 3+ PR's Merged",
+      "Contributed to multiple open-source projects with 3+ merged PRs during GirlScript Summer of Code 2024.",
   },
   {
     id: 4,
     image: "/academic.png",
-    title: "Academic Excellence Award",
+    tag: "University Award",
+    title: "Academic Excellence — SR University",
     description:
-      "Received Academic Excellene Certificate from The Head OF CS-AI and Dean of SR University",
+      "Received the Academic Excellence Certificate from the Head of CS-AI and the Dean of SR University.",
   },
 ];
 
 const certifications = [
   {
     id: 1,
-    title: "Microsoft Certified: Azure AI Fundamentals",
+    title: "Azure AI Engineer Associate",
+    issuer: "Microsoft",
+    date: "May 2024",
+    link: "https://learn.microsoft.com/en-us/users/vinayarukala-9463/credentials/e014b62af6a93305",
+  },
+  {
+    id: 2,
+    title: "Azure AI Fundamentals",
+    issuer: "Microsoft",
     date: "Mar 2024",
     link: "https://drive.google.com/file/d/15yRqJf4U1DDO22b0rlPR_sDPXTlgcHyj/view",
   },
   {
-    id: 2,
-    title: "Microsoft Certified: Azure AI Engineer Associate",
-    date: "May 2024",
-    link: "https://learn.microsoft.com/en-us/users/vinayarukala-9463/credentials/e014b62af6a93305?ref=https%3A%2F%2Fwww.linkedin.com%2F",
-  },
-  {
     id: 3,
-    title: "AWS Academy Graduate - AWS Academy Cloud Foundations",
+    title: "AWS Cloud Foundations",
+    issuer: "AWS Academy",
     date: "May 2024",
     link: "https://drive.google.com/file/d/11kLK5ujsqg2zAywTR4DE622jLz1wBzyK/view",
   },
 ];
 
-const PortfolioSection = () => {
-  const [isHovered, setIsHovered] = useState(false);
+const Accomplishments = () => {
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(
+      () => setIdx((i) => (i + 1) % accomplishments.length),
+      5000
+    );
+    return () => clearInterval(t);
+  }, [paused]);
+
+  const go = (n) =>
+    setIdx((i) => (i + n + accomplishments.length) % accomplishments.length);
+
+  const current = accomplishments[idx];
 
   return (
-    <div className="portfolio-container">
-      <h2 className="section-title">Accomplishments & Certifications</h2>
-      <Carousel />
-
-      {/* Accomplishments Section */}
-      {/* <motion.div
-        className="accomplishments-container"
-        animate={isHovered ? { x: 0 } : { x: ["0%", "-100%"] }}
-        transition={{
-          repeat: isHovered ? 0 : Infinity,
-          duration: 30,
-          ease: "linear",
-        }}
+    <section id="accomplishments" className="section">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6 }}
+        className="acc-head"
       >
-        <div className="accomplishments-list">
-          {accomplishments.map((item) => (
-            <div
-              key={item.id}
-              className="accomplishment-card"
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
+        <span className="eyebrow">
+          <FiAward /> Awards & Certs
+        </span>
+        <h2 className="section-title">
+          Recognition & <span className="gradient-text shimmer">credentials</span>
+        </h2>
+        <p className="section-sub">
+          Hackathon wins, open-source contributions, and recognised cloud certifications.
+        </p>
+      </motion.div>
+
+      <div
+        className="carousel glass"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div className="carousel-stage">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              className="carousel-slide"
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.45 }}
             >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="accomplishment-img"
-              />
-              <h3 className="accomplishment-title">{item.title}</h3>
-              <p className="accomplishment-description">{item.description}</p>
-            </div>
+              <div className="carousel-image-wrap">
+                <img src={current.image} alt={current.title} />
+              </div>
+              <div className="carousel-text">
+                <span className="carousel-tag">{current.tag}</span>
+                <h3>{current.title}</h3>
+                <p>{current.description}</p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <button
+          className="carousel-nav carousel-nav--prev"
+          onClick={() => go(-1)}
+          aria-label="Previous"
+        >
+          <FiChevronLeft />
+        </button>
+        <button
+          className="carousel-nav carousel-nav--next"
+          onClick={() => go(1)}
+          aria-label="Next"
+        >
+          <FiChevronRight />
+        </button>
+
+        <div className="carousel-dots">
+          {accomplishments.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIdx(i)}
+              className={`carousel-dot ${i === idx ? "is-active" : ""}`}
+              aria-label={`Go to slide ${i + 1}`}
+            />
           ))}
         </div>
-      </motion.div> */}
+      </div>
 
-      {/* Certifications Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-4">
-        {certifications.map((cert) => (
-          <div
+      <div className="cert-grid">
+        {certifications.map((cert, i) => (
+          <motion.a
             key={cert.id}
-            className="bg-black shadow-lg rounded-lg p-5 flex flex-col items-center text-center transition-transform transform hover:scale-105"
+            href={cert.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cert-card glass glass-hover"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: i * 0.1 }}
           >
-            <h3 className="text-lg font-semibold text-violet-800">
-              {cert.title}
-            </h3>
-            <p className="text-sm text-white-500 mt-2">{cert.date}</p>
-            <a
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
-            >
-              <BsFillPatchCheckFill className="text-lg" /> View Certificate
-            </a>
-          </div>
+            <div className="cert-card-head">
+              <div className="cert-icon">
+                <FiAward />
+              </div>
+              <FiArrowUpRight className="cert-arrow" />
+            </div>
+            <h3>{cert.title}</h3>
+            <div className="cert-meta">
+              <span>{cert.issuer}</span>
+              <span className="cert-dot">•</span>
+              <span>{cert.date}</span>
+            </div>
+          </motion.a>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
-export default PortfolioSection;
+export default Accomplishments;

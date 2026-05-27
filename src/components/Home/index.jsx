@@ -1,164 +1,187 @@
-import React, { Component } from "react";
-import Spline from "@splinetool/react-spline";
-
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FiArrowDown,
+  FiArrowUpRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+} from "react-icons/fi";
+import Particles from "../FX/Particles";
 import "./index.css";
 
-class Home extends Component {
-  state = {
-    roles: [
-      "Frontend Development",
-      "Backend Development",
-      "Full Stack Development",
-      "Machine Learning",
-      "Data Science",
-    ],
-    currentRoleIndex: 0,
-    displayedRole: "",
-    charIndex: 0,
-  };
+const ROLES = [
+  "Full-Stack Developer",
+  "Frontend Engineer",
+  "ML & AI Enthusiast",
+  "Cloud Practitioner",
+];
 
-  componentDidMount() {
-    this.roleInterval = setInterval(this.updateRole, 4000);
-    this.letterInterval = setInterval(this.updateDisplayedRole, 100);
-  }
+const FLOAT_CHIPS = [
+  { label: "⚛︎ React", color: "#7dd3fc", className: "chip-react" },
+  { label: "⬢ Node", color: "#86efac", className: "chip-node" },
+  { label: "☁︎ AWS", color: "#fbbf24", className: "chip-aws" },
+  { label: "🐍 Python", color: "#fda4af", className: "chip-py" },
+];
 
-  componentWillUnmount() {
-    clearInterval(this.roleInterval);
-    clearInterval(this.letterInterval);
-  }
+const useTypewriter = (words, speed = 90, pause = 1600) => {
+  const [text, setText] = useState("");
+  const [wordIdx, setWordIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
-  updateRole = () => {
-    this.setState((prevState) => ({
-      currentRoleIndex:
-        (prevState.currentRoleIndex + 1) % prevState.roles.length,
-      displayedRole: "",
-      charIndex: 0,
-    }));
-  };
-
-  updateDisplayedRole = () => {
-    const { roles, currentRoleIndex, charIndex } = this.state;
-    if (charIndex < roles[currentRoleIndex].length) {
-      this.setState((prevState) => ({
-        displayedRole:
-          prevState.displayedRole + roles[currentRoleIndex][charIndex],
-        charIndex: prevState.charIndex + 1,
-      }));
-    }
-  };
-
-  scrollToNextSection = () => {
-    const nextSection = document.getElementById("experience");
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  render() {
-    const { displayedRole } = this.state;
-
-    const resume = () => {
-      console.log("resume");
-      window.open(
-        "https://drive.google.com/file/d/1VYY2R21n72apmm1eAwyVqBLxh5Wb7dTR/view?usp=drive_link",
-        "_blank"
+  useEffect(() => {
+    const current = words[wordIdx];
+    let timer;
+    if (!deleting && text === current) {
+      timer = setTimeout(() => setDeleting(true), pause);
+    } else if (deleting && text === "") {
+      setDeleting(false);
+      setWordIdx((i) => (i + 1) % words.length);
+    } else {
+      timer = setTimeout(
+        () => {
+          setText((prev) =>
+            deleting ? prev.slice(0, -1) : current.slice(0, prev.length + 1)
+          );
+        },
+        deleting ? speed / 2 : speed
       );
-    };
-    return (
-      <>
-        <div className="home-container">
-          {/* <div className="spline-bg">
-            <Spline scene="https://prod.spline.design/RxCvqhiWFtPFBJut/scene.splinecode" />
-          </div> */}
-          {/* Mobile Layout */}
-          <div className="mobile-home">
-            <img
-              className="logo-image-style"
-              src="/profilepic.png"
-              alt="home icon"
-              loading="lazy"
-            />
-            {/* <div className="h-80">
-              <Spline scene="https://prod.spline.design/hnIiwZ9pjlJGQlnQ/scene.splinecode" />
-            </div> */}
-            <p className="heading-name">
-              Hello I'm
-              <br />
-              <span className="name">Arukala Vinay Teja</span>
-            </p>
-            <h2 className="heading">
-              I'm good at <span className="role">{displayedRole}</span>
-            </h2>
+    }
+    return () => clearTimeout(timer);
+  }, [text, deleting, wordIdx, words, speed, pause]);
+
+  return text;
+};
+
+const Home = () => {
+  const role = useTypewriter(ROLES);
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section id="home" className="hero">
+      <Particles count={64} />
+
+      <div className="hero-grid">
+        <motion.div
+          className="hero-copy"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
+          <span className="eyebrow">Software Engineer</span>
+
+          <h1 className="hero-title">
+            <span className="hero-hi">Hi, I'm</span>
+            <span className="hero-name gradient-text shimmer">Vinay Teja</span>
+            <span className="hero-role">
+              {role}
+              <span className="caret" />
+            </span>
+          </h1>
+
+          <p className="hero-desc">
+            I design and build interactive, performant web experiences — from
+            polished React frontends to AI-powered systems. Currently focused on
+            blending product engineering with applied machine learning.
+          </p>
+
+          <div className="hero-actions">
+            <button
+              className="btn-primary glow-on-hover"
+              onClick={() => scrollTo("projects")}
+            >
+              View My Work <FiArrowUpRight />
+            </button>
+            <a
+              href="https://drive.google.com/file/d/1VYY2R21n72apmm1eAwyVqBLxh5Wb7dTR/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              <FiDownload /> Download Resume
+            </a>
           </div>
 
-          {/* Larger Screen Layout */}
-          <div className="desktop-home">
-            <div className="home">
-              <div className="home-content">
-                <p
-                  style={{
-                    fontFamily: "cursive",
-                    fontSize: "22px",
-                    color: "#ffffff",
-                  }}
-                >
-                  Hello I'm 👋
-                </p>
-                <h1
-                  className="text-bold"
-                  style={{ color: "#ffffff", fontSize: "28px" }}
-                >
-                  Vinay Teja Arukala
-                </h1>
-                <h4 className="heading">
-                  And I'm good at <span className="role">{displayedRole}</span>
-                </h4>
-                <div className="social-media">
-                  <a
-                    href="https://www.linkedin.com/in/vinay-arukala/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="40"
-                      height="40"
-                      fill="rgb(87, 199, 199)"
-                      className="bi bi-linkedin"
-                      viewBox="0 0 16 16"
-                    >
-                      <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
-                    </svg>
-                  </a>
-                  <button className="btn butt" onClick={resume}>
-                    Download Resume
-                  </button>
-                </div>
-              </div>
-              <div className="logo-container">
-                {/* <img
-                className="logo-image-style"
-                src="/profilepic.png"
-                alt="home icon"
-                loading="lazy"
-              /> */}
-                <div className="h-80">
-                  <Spline scene="https://prod.spline.design/hnIiwZ9pjlJGQlnQ/scene.splinecode" />
-                </div>
-              </div>
+          <div className="hero-socials" aria-label="Social links">
+            <a
+              href="https://www.linkedin.com/in/vinay-arukala/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FiLinkedin />
+            </a>
+            <a
+              href="https://github.com/vinay-reddy31"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <FiGithub />
+            </a>
+            <a href="mailto:indian.devopsguru@gmail.com" aria-label="Email">
+              <FiMail />
+            </a>
+          </div>
+
+          <div className="hero-stats">
+            <div className="stat">
+              <span className="stat-num">3+</span>
+              <span className="stat-label">Years building for web</span>
+            </div>
+            <div className="stat">
+              <span className="stat-num">10+</span>
+              <span className="stat-label">Shipped projects</span>
+            </div>
+            <div className="stat">
+              <span className="stat-num">4×</span>
+              <span className="stat-label">Hackathons & awards</span>
             </div>
           </div>
-          {/* Scroll Button */}
-          <button
-            className="scroll-button animate-arrow"
-            onClick={this.scrollToNextSection}
-          >
-            ↓
-          </button>
-        </div>
-      </>
-    );
-  }
-}
+        </motion.div>
+
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+        >
+          <div className="portrait-wrap">
+            <div className="portrait-ring" />
+            <div className="portrait-halo" />
+            <img
+              src="/profilepic.png"
+              alt="Vinay Teja Arukala"
+              className="portrait"
+              loading="eager"
+            />
+            {FLOAT_CHIPS.map((t) => (
+              <div
+                key={t.label}
+                className={`portrait-chip ${t.className}`}
+                style={{ color: t.color, borderColor: `${t.color}55` }}
+              >
+                {t.label}
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      <button
+        className="scroll-cue"
+        onClick={() => scrollTo("about")}
+        aria-label="Scroll to about"
+      >
+        <span>Scroll</span>
+        <FiArrowDown />
+      </button>
+    </section>
+  );
+};
 
 export default Home;

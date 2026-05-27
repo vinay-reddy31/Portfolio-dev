@@ -1,13 +1,13 @@
 import "./index.css";
 
-const SkillItem = (props) => {
-  const { eachItem } = props;
+const SkillItem = ({ eachItem }) => {
   const { title, imageUrl } = eachItem;
   return (
-    <div className="skill-item">
-      <img className="skill-icon" src={imageUrl} alt={title} />
-      <p className="skill-name">{title}</p>
+    <div className="skill-chip">
+      <img className="skill-chip__icon" src={imageUrl} alt={title} loading="lazy" />
+      <span className="skill-chip__label">{title}</span>
     </div>
   );
 };
+
 export default SkillItem;

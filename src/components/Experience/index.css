@@ -1,0 +1,165 @@
+.exp-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: 60px;
+}
+
+.timeline-rail {
+  position: absolute;
+  left: 26px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-node {
+  position: absolute;
+  left: -47px;
+  top: 6px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 0 4px #06060a;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.timeline-node--white {
+  background: #ffffff;
+}
+
+.timeline-node--white img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.timeline-node--dark {
+  background: #0a0a12;
+}
+
+.timeline-node--dark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timeline-card {
+  padding: 22px 24px;
+}
+
+.timeline-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.timeline-company {
+  color: #fff;
+  font-weight: 600;
+}
+
+.timeline-role {
+  margin: 6px 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.timeline-duration {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.timeline-bullets {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.bullet-dot {
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 9px;
+  background: var(--text-dim);
+}
+
+.timeline-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    padding-left: 48px;
+  }
+  .timeline-node {
+    left: -46px;
+    width: 44px;
+    height: 44px;
+  }
+  .timeline-node img {
+    width: 26px;
+    height: 26px;
+  }
+  .timeline-node--initials {
+    font-size: 13px;
+  }
+}

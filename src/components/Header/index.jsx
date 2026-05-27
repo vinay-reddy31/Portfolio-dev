@@ -1,139 +1,138 @@
-import React, { Component } from "react";
-import { Link } from "react-router-dom";
-// import { IoMdMenu, IoMdClose } from "react-icons";
-
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 import "./index.css";
 
-class Header extends Component {
-  state = { isMenuOpen: false };
+const links = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "accomplishments", label: "Awards" },
+  { id: "contact", label: "Contact" },
+];
 
-  toggleMenu = () => {
-    this.setState((prevState) => ({
-      isMenuOpen: !prevState.isMenuOpen,
-    }));
+const Header = () => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    links.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const go = (id) => {
+    setOpen(false);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  render() {
-    const { isMenuOpen } = this.state;
+  return (
+    <motion.header
+      initial={{ y: -32, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={`site-header ${scrolled ? "is-scrolled" : ""}`}
+    >
+      <div className="site-header__inner">
+        <button onClick={() => go("home")} className="brand" aria-label="Home">
+          <span className="brand-mark">VT</span>
+          <span className="brand-text">
+            Vinay Teja<span className="brand-dot">.</span>
+          </span>
+        </button>
 
-    return (
-      <nav className="nav-header">
-        <div className="desktop-nav-content">
-          <p className="portfolio-title">
-            VINAY TEJA<span className="dot">.</span>
-          </p>
-          <ul className="nav-menu">
-            <li className="nav-item">
-              <Link className="nav-link" to="/home">
-                Home
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/about">
-                About
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/skills">
-                Skills
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/projects">
-                Projects
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/contact">
-                Connect
-              </Link>
-            </li>
-            {/* <li>
-              <img
-                className="social-network-img"
-                src="https://assets.ccbp.in/frontend/react-js/projects-linkedin-img.png"
-                alt="Linked In"
-              />
-            </li>
-            <li>
-              <img
-                className="social-network-img"
-                src="https://images.squarespace-cdn.com/content/v1/526b4c3fe4b0b830869fa012/1657229698769-88WMLVMRLF007PDLA57D/image-asset.png"
-                alt="Git Hub"
-              />
-            </li>
-            <li>
-              <img
-                className="social-network-img"
-                src="https://static.vecteezy.com/system/resources/previews/020/009/614/large_2x/email-and-mail-icon-black-free-png.png"
-                alt="Mail"
-              />
-            </li> */}
-          </ul>
-        </div>
-        <div className="mobile-nav-content">
-          <p className="portfolio-title ">
-            VINAY TEJA<span className="dot">.</span>
-          </p>
-          {/* <img
-            className="header-icon"
-            src="https://img.icons8.com/?size=100&id=nqg2tDAxO1LG&format=png&color=000000"
-            alt="header"
-          /> */}
-          <button className="menu-btn" onClick={this.toggleMenu}>
-            {isMenuOpen ? <h1 className="text-bold">X</h1> : <h1>Menu</h1>}
-          </button>
-          {isMenuOpen && (
-            <ul className="nav-menu mobile">
-              <li className="nav-item">
-                <Link className="nav-link" to="/home">
-                  Home
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/about">
-                  About
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/skills">
-                  Skills
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/projects">
-                  Projects
-                </Link>
-              </li>
-              <li className="mobile-social-media-icons">
-                <li>
-                  <img
-                    className="social-network-img"
-                    src="https://assets.ccbp.in/frontend/react-js/projects-linkedin-img.png"
-                    alt="Linked In"
-                  />
-                </li>
-                <li>
-                  <img
-                    className="social-network-img"
-                    src="https://images.squarespace-cdn.com/content/v1/526b4c3fe4b0b830869fa012/1657229698769-88WMLVMRLF007PDLA57D/image-asset.png"
-                    alt="Git Hub"
-                  />
-                </li>
-                <li>
-                  <img
-                    className="social-network-img"
-                    src="https://static.vecteezy.com/system/resources/previews/020/009/614/large_2x/email-and-mail-icon-black-free-png.png"
-                    alt="Mail"
-                  />
-                </li>
-              </li>
-            </ul>
-          )}
-        </div>
-      </nav>
-    );
-  }
-}
+        <nav className="nav-desktop" aria-label="Primary">
+          {links.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => go(l.id)}
+              className={`nav-link ${active === l.id ? "is-active" : ""}`}
+            >
+              {l.label}
+              {active === l.id && (
+                <motion.span
+                  layoutId="nav-underline"
+                  className="nav-underline"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
+            </button>
+          ))}
+        </nav>
+
+        <a
+          href="https://drive.google.com/file/d/1VYY2R21n72apmm1eAwyVqBLxh5Wb7dTR/view"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="nav-cta"
+        >
+          Resume <FiArrowUpRight />
+        </a>
+
+        <button
+          className="nav-toggle"
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          {open ? <FiX size={22} /> : <FiMenu size={22} />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="nav-mobile"
+          >
+            {links.map((l) => (
+              <button
+                key={l.id}
+                onClick={() => go(l.id)}
+                className={`nav-mobile-link ${
+                  active === l.id ? "is-active" : ""
+                }`}
+              >
+                {l.label}
+              </button>
+            ))}
+            <a
+              href="https://drive.google.com/file/d/1VYY2R21n72apmm1eAwyVqBLxh5Wb7dTR/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary nav-mobile-cta"
+            >
+              Download Resume <FiArrowUpRight />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+};
 
 export default Header;

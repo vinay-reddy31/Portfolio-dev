@@ -1,19 +1,31 @@
-.skill-item{
-    display: flex;
-    justify-content: center;
-    align-items:center;
-    border:1px solid #ffffff;
-    border-radius: 8px;
-    list-style: none;
-    padding-left: 6px;
-    padding-right: 6px;
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: #e4e4e7;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+  cursor: default;
 }
-.skill-icon{
-height: 24px;
-width: 24px;
-margin-right: 4px;
+
+.skill-chip:hover {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
 }
-.skill-name{
-    color: #ffffff;
-    font-size: 16px;
+
+.skill-chip__icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.skill-chip__label {
+  font-size: 13px;
+  font-weight: 500;
 }
