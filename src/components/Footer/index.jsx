@@ -49,7 +49,7 @@ const Footer = () => {
     if (!form.email || !form.message) return setError("Email and message are required.");
     setError("");
 
-    const mailto = `mailto:indian.devopsguru@gmail.com?subject=${encodeURIComponent(
+    const mailto = `mailto:vinayarukala333@gmail.com?subject=${encodeURIComponent(
       form.subject || `Hello from ${form.name || "your portfolio"}`
     )}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name}`)}`;
     window.location.href = mailto;
